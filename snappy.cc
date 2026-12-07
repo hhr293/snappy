@@ -1484,6 +1484,9 @@ std::pair<const uint8_t*, ptrdiff_t> DecompressBranchless(
       // leads to reduced mov's.
 
       SNAPPY_PREFETCH(ip + 128);
+#if defined(__GNUC__) && !defined(__clang__) && defined(__x86_64__)
+#pragma GCC unroll 2
+#endif
       for (int i = 0; i < 2; i++) {
         const uint8_t* old_ip = ip;
         assert(tag == ip[-1]);
